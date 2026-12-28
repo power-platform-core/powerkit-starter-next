@@ -1,6 +1,7 @@
-# powerkit-starter-next
+# PowerKit Next.js Starter
 
-Minimal Next.js App Router PowerKit starter.
+Production-ready foundation for building with [PowerKit UI](https://powerkitui.com).
+Part of the PowerKit project, founded in 2026 by SaidAbbos Khudoykulov.
 
 ## Development
 

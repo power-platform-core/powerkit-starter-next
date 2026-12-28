@@ -1,7 +1,18 @@
 {
   "name": "powerkit-starter-next",
   "version": "1.0.1",
-  "private": true,
+  "private": false,
+  "license": "MIT",
+  "author": "SaidAbbos Khudoykulov <abbos.xudoyqulov@gmail.com>",
+  "homepage": "https://powerkitui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/power-platform-core/powerkit-starter-next.git"
+  },
+  "bugs": {
+    "url": "https://github.com/power-platform-core/powerkit-starter-next/issues",
+    "email": "hello@powerkitui.com"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
