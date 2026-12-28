@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "framework": "nextjs",
+  "language": "ts",
+  "packageManager": "pnpm",
+  "distribution": "source",
+  "style": "default",
+  "registries": {
+    "core": {
+      "type": "http",
+      "url": "https://powerkitui.com/r/"
+    }
+  },
+  "defaultRegistry": "core",
+  "paths": {
+    "ui": "components/ui",
+    "animations": "components/animations",
+    "decorations": "components/decorations",
+    "providers": "providers",
+    "integrations": "integrations",
+    "blocks": "components/blocks",
+    "features": "features",
+    "hooks": "hooks",
+    "utils": "lib",
+    "styles": "styles",
+    "licenses": "licenses"
+  }
+}
