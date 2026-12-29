@@ -1,6 +1,6 @@
 {
   "name": "powerkit-starter-next",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "license": "MIT",
   "author": "SaidAbbos Khudoykulov <abbos.xudoyqulov@gmail.com>",
@@ -22,17 +22,17 @@
   },
   "dependencies": {
     "next": "16.5.3",
+    "next-themes": "0.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "next-themes": "0.4.6"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@tailwindcss/postcss": "4.3.5",
     "postcss": "8.5.35",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "typescript": "latest"
   }
 }

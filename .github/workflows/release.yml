@@ -1,24 +1,58 @@
-name: Starter release validation
+name: Release Next Starter
 
 on:
-  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  validate:
+  release:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
       - uses: pnpm/action-setup@v4
         with:
           version: 11.18.0
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24.24.0
           cache: pnpm
+
+      - name: Validate release
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          VERSION=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$VERSION"
+
       - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
       - run: pnpm build
-      - run: mkdir -p release && tar --exclude=.git --exclude=node_modules --exclude=.next --exclude=dist -czf release/powerkit-starter-next.tar.gz .
-      - run: sha256sum release/powerkit-starter-next.tar.gz
+
+      - name: Create release archive
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p release
+
+          git archive --format=tar.gz \
+            --output="release/powerkit-starter-next-$VERSION.tar.gz" HEAD
+
+          cd release
+          sha256sum *.tar.gz > SHA256SUMS
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/*.tar.gz release/SHA256SUMS \
+            --verify-tag --generate-notes
